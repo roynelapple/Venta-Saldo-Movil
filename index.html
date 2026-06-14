@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compra de Saldo SM</title>
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --bg: #0f172a;
+            --card: rgba(255, 255, 255, 0.05);
+            --text: #ffffff;
+            --text-dim: #94a3b8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+
+        body {
+            background: radial-gradient(circle at top, #1e293b, #0f172a);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container { width: 100%; max-width: 450px; }
+
+        header { text-align: center; margin-bottom: 30px; }
+        header h1 { color: var(--primary); font-size: 2rem; margin-bottom: 5px; }
+        header p { color: var(--text-dim); font-size: 0.9rem; }
+
+        .grid { display: grid; gap: 12px; margin-bottom: 30px; }
+
+        .offer-card {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px 20px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .offer-card:hover { background: rgba(255, 255, 255, 0.1); }
+        .offer-card.selected {
+            border-color: var(--primary);
+            background: rgba(59, 130, 246, 0.15);
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .offer-info { font-weight: 600; font-size: 1.1rem; }
+        .offer-price { color: var(--primary); font-weight: 700; }
+
+        #form-section {
+            display: none;
+            background: var(--card);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .form-group { margin-bottom: 15px; }
+        label { display: block; color: var(--text-dim); font-size: 0.85rem; margin-bottom: 6px; }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+        }
+        input:focus, select:focus { border-color: var(--primary); }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        .btn-submit:hover { background: #2563eb; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+
+<div class="container">
+    <header>
+        <h1>Recarga SM</h1>
+        <p>Selecciona tu oferta para continuar</p>
+    </header>
+
+    <div class="grid" id="offers">
+        <div class="offer-card" onclick="selectOffer('120 SM x 480 CUP', this)">
+            <span class="
+offer-info">120 SM</span>
+            <span class="offer-price">480 CUP</span>
+        </div>
+        <div class="offer-card" onclick="selectOffer('240 SM x 920 CUP', this)">
+            <span class="offer-info">240 SM</span>
+            <span class="offer-price">920 CUP</span>
+        </div>
+        <div class="offer-card" onclick="selectOffer('360 SM x 1200 CUP', this)">
+            <span class="offer-info">360 SM</span>
+            <span class="offer-price">1200 CUP</span>
+        </div>
+        <div class="offer-card" onclick="selectOffer('480 SM x 1600 CUP', this)">
+            <span class="offer-info">480 SM</span>
+            <span class="offer-price">1600 CUP</span>
+        </div>
+        <div class="offer-card" onclick="selectOffer('600 SM x 1950 CUP', this)">
+            <span class="offer-info">600 SM</span>
+            <span class="offer-price">1950 CUP</span>
+        </div>
+        <div class="offer-card" onclick="selectOffer('720 SM x 2300 CUP', this)">
+            <span class="offer-info">720 SM</span>
+            <span class="offer-price">2300 CUP</span>
+        </div>
+    </div>
+
+    <div id="form-section">
+        <form id="orderForm">
+            <input type="hidden" id="selectedOffer">
+            <div class="form-group">
+                <label>Nombre y Apellidos</label>
+                <input type="text" id="nombre" placeholder="Ej: Juan Pérez" required>
+            </div>
+            <div class="form-group">
+                <label>Número de Teléfono</label>
+                <input type="tel" id="telefono" placeholder="Ej: 55XXXXXX" required>
+            </div>
+            <div class="form-group">
+                <label>Método de pago</label>
+                <select id="metodo" required>
+                    <option value="" disabled selected>Selecciona un método</option>
+                    <option value="Transfermovil">Transfermovil</option>
+                    <option value="Monedero MiTransfer">Monedero MiTransfer</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-submit">Enviar Pedido</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    let currentOffer = "";
+
+    function selectOffer(offer, element) {
+        currentOffer = offer;
+        document.getElementById('selectedOffer').value = offer;
+        
+        // Visual selection
+        document.querySelectorAll('.offer-card').forEach(card => card.classList.remove('selected'));
+        element.classList.add('selected');
+
+        // Show form
+        document.getElementById('form-section').style.display = 'block';
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const nombre = document.getElementById('nombre').value;
+        const telefono = document.getElementById('telefono').value;
+        const metodo = document.getElementById('metodo').value;
+        const whatsappNumber = "5355795300";
+
+        const mensaje = `*NUEVO PEDIDO*%0A%0A` +
+                        `*👤 Nombre:* ${nombre}%0A` +
+                        `*📞 Teléfono:* ${telefono}%0A` +
+                        `*📦 Oferta:* ${currentOffer}%0A` +
+                        `*💳 Método:* ${metodo}`;
+
+        window.open(`https://wa.me/${whatsappNumber}?text=${mensaje}`, '_blank');
+    });
+</script>
+
+</body>
+</html>
